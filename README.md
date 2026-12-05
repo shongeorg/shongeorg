@@ -5,9 +5,6 @@
   .github/workflows/activity-graph.yml (runs on GitHub's runners, every 6h).
   No third-party card server in the render path.
   Dividers are MIT (readme-ux-kit), recolored to the profile palette.
-  Language stats are byte-weighted across public repos, so a repo with a lot of
-  generated code can skew them — that's why one big CMS project briefly pushed
-  PHP to the top.
 -->
 
 <p align="center">
@@ -46,10 +43,6 @@
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/shongeorg/shongeorg/refs/heads/main/assets/streak.svg" alt="Streak Stats" width="60%"/>
-</p>
-
-<p align="center">
-  <sub>Language percentages are byte-weighted across public repos — a big generated codebase can outweigh dozens of small ones.</sub>
 </p>
 
 <p align="center">
