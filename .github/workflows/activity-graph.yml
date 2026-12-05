@@ -1,4 +1,4 @@
-name: Update Activity Graph
+name: Update profile cards
 
 on:
   schedule:
@@ -9,7 +9,12 @@ on:
     branches:
       - main
     paths-ignore:
+      # bot-generated assets — ignore them so a refresh doesn't re-trigger the job
       - "activity-graph.svg"
+      - "assets/stats.svg"
+      - "assets/top-languages.svg"
+      - "assets/streak.svg"
+      - "assets/pins/*.svg"
 
 permissions:
   contents: write
@@ -22,6 +27,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # ---------------------------------------------------------------------
+      # Contribution graph
+      # ---------------------------------------------------------------------
       - name: Generate activity graph
         uses: maurodesouza/github-readme-activity-graph-action@v1
         with:
@@ -36,17 +44,78 @@ jobs:
       - name: Make SVG static
         run: |
           perl -0pi -e 's/\@keyframes\s+(?:dash|blink)\s*\{(?:[^{}]*\{[^}]*\})*[^}]*\}\s*//g; s/stroke-dasharray:\s*5000;\s*//g; s/stroke-dashoffset:\s*5000;\s*//g; s/animation:\s*(?:dash|blink)[^;]*;\s*//g' activity-graph.svg
-          grep -q "stroke-dashoffset" activity-graph.svg && exit 1 || true
+          if grep -q "stroke-dashoffset" activity-graph.svg; then
+            echo "::error::animation was not stripped from activity-graph.svg"
+            exit 1
+          fi
 
-      - name: Commit updated SVG
+      # ---------------------------------------------------------------------
+      # Statistics cards (rendered inside the runner, committed as plain SVG)
+      # ---------------------------------------------------------------------
+      - name: Generate stats card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: username=shongeorg&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0d1117&include_all_commits=true
+          path: assets/stats.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Generate top languages card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=shongeorg&layout=compact&theme=tokyonight&hide_border=true&bg_color=0d1117&langs_count=8&exclude_repo=travel-atlas
+          path: assets/top-languages.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Generate streak card
+        uses: DenverCoder1/github-readme-streak-stats@v1.8.2
+        with:
+          options: user=shongeorg&theme=tokyonight&hide_border=true&background=0d1117&date_format=j%20M%5B%20Y%5D
+          path: assets/streak.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Generate pin · wallpapers-search
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: pin
+          options: username=shongeorg&repo=wallpapers-search&theme=tokyonight&hide_border=true&bg_color=0d1117
+          path: assets/pins/wallpapers-search.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Generate pin · marvel-api
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: pin
+          options: username=shongeorg&repo=marvel-api&theme=tokyonight&hide_border=true&bg_color=0d1117
+          path: assets/pins/marvel-api.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Generate pin · webrtcchat
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: pin
+          options: username=shongeorg&repo=webrtcchat&theme=tokyonight&hide_border=true&bg_color=0d1117
+          path: assets/pins/webrtcchat.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      # ---------------------------------------------------------------------
+      # Commit whatever changed
+      # ---------------------------------------------------------------------
+      - name: Commit updated assets
         run: |
-          if git diff --quiet -- activity-graph.svg; then
-            echo "Activity graph is already up to date."
+          if git diff --quiet -- activity-graph.svg assets/; then
+            echo "Everything is already up to date."
             exit 0
           fi
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add activity-graph.svg
-          git commit -m "chore: update activity graph"
+          git add activity-graph.svg assets/
+          git commit -m "chore: refresh profile cards"
           git push
