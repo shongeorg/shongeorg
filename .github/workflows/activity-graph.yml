@@ -65,7 +65,7 @@ jobs:
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: top-langs
-          options: username=shongeorg&layout=compact&theme=tokyonight&hide_border=true&bg_color=0d1117&langs_count=8&exclude_repo=travel-atlas
+          options: username=shongeorg&layout=compact&theme=tokyonight&hide_border=true&bg_color=0d1117&langs_count=8
           path: assets/top-languages.svg
           token: ${{ secrets.GITHUB_TOKEN }}
           fail_on_error: true
