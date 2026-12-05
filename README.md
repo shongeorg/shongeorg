@@ -5,8 +5,8 @@
   .github/workflows/activity-graph.yml (runs on GitHub's runners, every 6h).
   No third-party card server in the render path.
   Dividers are MIT (readme-ux-kit), recolored to the profile palette.
-  Language stats exclude `travel-atlas` (~9 GB PHP) so the card reflects
-  the projects, not one giant repo.
+  Language stats exclude `travel-atlas` (the largest PHP codebase) so the card
+  reflects the projects, not one dominant repo.
 -->
 
 <p align="center">
@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/shongeorg/shongeorg/main/assets/hero-terminal.svg" alt="Terminal: full-stack developer, TypeScript · Vue · Node.js · Bun · Astro · PHP" width="96%"/>
+  <img src="https://raw.githubusercontent.com/shongeorg/shongeorg/refs/heads/main/assets/hero-terminal.svg" alt="Terminal: full-stack developer, TypeScript · Vue · Node.js · Bun · Astro · PHP" width="96%"/>
 </p>
 
 <p align="center">
@@ -31,7 +31,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/shongeorg/shongeorg/main/assets/dividers/line.svg" alt="" width="100%"/>
+  <img src="https://raw.githubusercontent.com/shongeorg/shongeorg/refs/heads/main/assets/dividers/line.svg" alt="" width="100%"/>
 </p>
 
 ## 📊 Vital statistics
@@ -39,20 +39,20 @@
 <p align="center">
   <!-- Rendered by .github/workflows/activity-graph.yml every 6h and committed —
        no third-party server involved. -->
-  <img src="https://raw.githubusercontent.com/shongeorg/shongeorg/main/assets/stats.svg" alt="GitHub Stats" width="49%"/>
-  <img src="https://raw.githubusercontent.com/shongeorg/shongeorg/main/assets/top-languages.svg" alt="Top Languages" width="49%"/>
+  <img src="https://raw.githubusercontent.com/shongeorg/shongeorg/refs/heads/main/assets/stats.svg" alt="GitHub Stats" width="49%"/>
+  <img src="https://raw.githubusercontent.com/shongeorg/shongeorg/refs/heads/main/assets/top-languages.svg" alt="Top Languages" width="49%"/>
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/shongeorg/shongeorg/main/assets/streak.svg" alt="Streak Stats" width="60%"/>
+  <img src="https://raw.githubusercontent.com/shongeorg/shongeorg/refs/heads/main/assets/streak.svg" alt="Streak Stats" width="60%"/>
 </p>
 
 <p align="center">
-  <sub>Language stats exclude <code>travel-atlas</code> (~9 GB PHP) so the card reflects the projects, not one giant repo.</sub>
+  <sub>Language stats exclude <code>travel-atlas</code> (the largest PHP codebase) so the card reflects the projects, not one dominant repo.</sub>
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/shongeorg/shongeorg/main/assets/dividers/tracks.svg" alt="" width="100%"/>
+  <img src="https://raw.githubusercontent.com/shongeorg/shongeorg/refs/heads/main/assets/dividers/tracks.svg" alt="" width="100%"/>
 </p>
 
 ## 🗓️ Contribution activity
@@ -64,7 +64,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/shongeorg/shongeorg/main/assets/dividers/line.svg" alt="" width="100%"/>
+  <img src="https://raw.githubusercontent.com/shongeorg/shongeorg/refs/heads/main/assets/dividers/line.svg" alt="" width="100%"/>
 </p>
 
 ## 🧰 Stack
@@ -104,20 +104,20 @@
 </table>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/shongeorg/shongeorg/main/assets/dividers/line.svg" alt="" width="100%"/>
+  <img src="https://raw.githubusercontent.com/shongeorg/shongeorg/refs/heads/main/assets/dividers/line.svg" alt="" width="100%"/>
 </p>
 
 ## 🚀 Selected work
 
 <p align="center">
   <a href="https://github.com/shongeorg/wallpapers-search">
-    <img src="https://raw.githubusercontent.com/shongeorg/shongeorg/main/assets/pins/wallpapers-search.svg" alt="wallpapers-search" width="32%"/>
+    <img src="https://raw.githubusercontent.com/shongeorg/shongeorg/refs/heads/main/assets/pins/wallpapers-search.svg" alt="wallpapers-search" width="32%"/>
   </a>
   <a href="https://github.com/shongeorg/marvel-api">
-    <img src="https://raw.githubusercontent.com/shongeorg/shongeorg/main/assets/pins/marvel-api.svg" alt="marvel-api" width="32%"/>
+    <img src="https://raw.githubusercontent.com/shongeorg/shongeorg/refs/heads/main/assets/pins/marvel-api.svg" alt="marvel-api" width="32%"/>
   </a>
   <a href="https://github.com/shongeorg/webrtcchat">
-    <img src="https://raw.githubusercontent.com/shongeorg/shongeorg/main/assets/pins/webrtcchat.svg" alt="webrtcchat" width="32%"/>
+    <img src="https://raw.githubusercontent.com/shongeorg/shongeorg/refs/heads/main/assets/pins/webrtcchat.svg" alt="webrtcchat" width="32%"/>
   </a>
 </p>
 
@@ -126,7 +126,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/shongeorg/shongeorg/main/assets/dividers/capsul.svg" alt="" width="100%"/>
+  <img src="https://raw.githubusercontent.com/shongeorg/shongeorg/refs/heads/main/assets/dividers/capsul.svg" alt="" width="100%"/>
 </p>
 
 ## 🤝 Let's connect
